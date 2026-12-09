@@ -56,7 +56,8 @@ MAX_SINGLE_ALERTS = 6  # more new papers than this in one run -> one digest aler
 API_TERMS = [
     "abs:quiescent", "abs:quenched", "abs:quenching", 'abs:"post-starburst"',
     "abs:poststarburst", "abs:passive", "abs:dormant",
-    "ti:quiescent", "ti:quenched", "ti:quenching",
+    "ti:quiescent", "ti:quenched", "ti:quenching", 'ti:"post-starburst"', "ti:poststarburst",
+    "ti:passive", "ti:dormant",
 ]
 
 ARXIV_API = os.environ.get("ARXIV_API", "https://export.arxiv.org/api/query")
@@ -227,7 +228,7 @@ RE_QUENCH = re.compile(
     r"|passive populations?|red (?:and|&) dead|(?:cessation|shut-?down|truncation) of (?:their |its |the )?"
     r"star[- ]formation|ceased (?:their |its )?(?:forming stars|star[- ]formation)|stopped forming stars")
 RE_EARLY = re.compile(
-    r"early universe|cosmic dawn|reioni[sz]ation|first (?:one|two|1|1\.5|2) ?(?:billion years|gyr)"
+    r"early universe|cosmic dawn|first (?:one|two|1|1\.5|2) ?(?:billion years|gyr)"
     r"|first billion years|\d+\s?(?:myr|million years) (?:after|of) the big bang"
     r"|(?:1|1\.\d+|2(?:\.[0-2]\d*)?)\s?(?:gyr|billion years) (?:after|of) the big bang"
     r"|universe (?:was |is )?(?:only |just |less than |<\s?|~\s?)?(?:\d{3}\s?(?:myr|million years)"
@@ -312,10 +313,13 @@ def score(t: str, terms) -> int:
 
 def assess(paper: dict) -> dict:
     title = normalise(paper["title"])
-    text = title + " . " + normalise(paper["abstract"])
-    quench = bool(RE_QUENCH.search(text))
+    abstract = normalise(paper["abstract"])
+    text = title + " . " + abstract
+    # Quenching must be the topic, not a passing mention: in the title, or at least twice in the abstract.
+    quench = bool(RE_QUENCH.search(title)) or len(RE_QUENCH.findall(abstract)) >= 2
     zs = redshift_mentions(text)
-    z_hit = any(hi > 3 or lo >= 3 for lo, hi, _ in zs)
+    # "z > 1" must not count as z > 3: a lower bound needs to be >= 3, a range needs its midpoint >= 3.
+    z_hit = any(lo >= 3 if k != "range" else (lo + hi) / 2 >= 3 for lo, hi, k in zs)
     early = bool(RE_EARLY.search(text))
     highz = bool(RE_HIGHZ.search(text))
     jwst = bool(RE_JWST.search(text))
@@ -533,12 +537,16 @@ def main() -> int:
             log(f"  fetch by ID failed ({err}); will retry next run")
 
     recent_cutoff = (today - dt.timedelta(days=LOOKBACK_DAYS)).isoformat()
-    new_papers = []
+    new_papers, dropped = [], 0
     for aid, e in fetched.items():
         if aid in exclude:
             continue
         info = assess(e)
-        if aid in db:
+        if aid in db and not (info["keep"] or aid in include):
+            # Re-checked against the current filter and no longer passes (e.g. after a filter change).
+            del db[aid]
+            dropped += 1
+        elif aid in db:
             db[aid] = record(e, info, db[aid].get("added", now_iso))
         elif info["keep"] or aid in include:
             db[aid] = record(e, info, now_iso)
@@ -560,7 +568,8 @@ def main() -> int:
         last_change=now_iso if new_papers or first_run else meta.get("last_change", now_iso),
     )
     save_papers(db, meta)
-    log(f"{len(db)} papers tracked, {len(new_papers)} new and recent this run, {len(fetched)} candidates checked")
+    log(f"{len(db)} papers tracked, {len(new_papers)} new and recent this run, "
+        f"{dropped} dropped by the current filter, {len(fetched)} candidates checked")
 
     # ---- notifications
     sent = 0
