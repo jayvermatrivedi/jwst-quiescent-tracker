@@ -1,0 +1,6 @@
+{
+  "_how_to_use": "Put arXiv IDs (like 2501.01234) in these lists. include: always track this paper, even if the search missed it. exclude: never show it. type: fix a wrong label, using observation, theory or both. Changes apply on the next daily run.",
+  "include": [],
+  "exclude": [],
+  "type": {}
+}

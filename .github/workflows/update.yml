@@ -1,0 +1,74 @@
+name: Update tracker
+
+on:
+  schedule:
+    # Every day at 02:47 UTC (08:17 in India), after arXiv's evening announcement.
+    - cron: "47 2 * * *"
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Send a test notification to my phone"
+        type: boolean
+        default: false
+      full_backfill:
+        description: "Re-scan everything since the start date"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tracker
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Search arXiv and send alerts
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          TEST_ALERT: ${{ inputs.test_alert }}
+          FULL_BACKFILL: ${{ inputs.full_backfill }}
+        run: |
+          args=""
+          [ "$TEST_ALERT" = "true" ] && args="$args --test-alert"
+          [ "$FULL_BACKFILL" = "true" ] && args="$args --backfill"
+          python3 fetch_papers.py $args
+
+      - name: Save new papers to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add papers.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update papers ($(date -u +%F))"
+          elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 3888000 ]; then
+            # GitHub pauses scheduled jobs after 60 quiet days; this keeps it running.
+            git commit --allow-empty -m "Keep the daily schedule active"
+          fi
+          git pull --rebase --quiet
+          git push
+
+      - name: Build the site
+        run: |
+          mkdir -p _site
+          cp index.html papers.json _site/
+          if [ -f status.json ]; then cp status.json _site/; fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

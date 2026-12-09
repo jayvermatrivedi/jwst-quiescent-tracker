@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quenched early: papers on quiescent galaxies at z &gt; 3</title>
+<meta name="description" content="A daily-updated, date-wise archive of papers on massive quiescent and quenched galaxies at z > 3 in the JWST era, from observations to theory.">
+<meta name="theme-color" content="#1C1F3A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F3F9" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231C1F3A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23E8B44C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --night: #1C1F3A;
+    --raised: #262A4C;
+    --line: #3A3F68;
+    --ink: #ECEAF4;
+    --muted: #A6A8C6;
+    --obs: #E8B44C;
+    --theory: #86B4FF;
+    --both: #CDA4F2;
+    --flash: rgba(232, 180, 76, .16);
+    --serif: "Spectral", "Iowan Old Style", Georgia, serif;
+    --sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --night: #F4F3F9;
+      --raised: #FFFFFF;
+      --line: #D9D7E6;
+      --ink: #1E2142;
+      --muted: #5C5F80;
+      --obs: #94650A;
+      --theory: #2D5FC4;
+      --both: #8148BC;
+      --flash: rgba(148, 101, 10, .12);
+      color-scheme: light;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--obs); outline-offset: 2px; border-radius: 3px; }
+  [hidden] { display: none !important; }
+
+  /* ---------- masthead ---------- */
+  h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.75rem, 12vw, 4.4rem);
+    line-height: .95;
+    letter-spacing: -.02em;
+    margin: 0 0 1rem;
+  }
+  .lede {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.5;
+    max-width: 34rem;
+    margin: 0 0 .75rem;
+  }
+  .status { color: var(--muted); font-size: .9rem; margin: 0; }
+
+  /* ---------- redshift plot ---------- */
+  figure.frontier { margin: 2rem 0 1.75rem; }
+  .plot { position: relative; width: 100%; }
+  .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .plot .grid { stroke: var(--line); stroke-width: 1; }
+  .plot .axis-label { fill: var(--muted); font-family: var(--serif); font-size: 12px; font-variant-numeric: lining-nums; }
+  .plot .z-label { fill: var(--muted); font-family: var(--serif); font-style: italic; font-size: 14px; }
+  .plot .dot { stroke: var(--night); stroke-width: 1.25; }
+  .plot .hit { fill: transparent; cursor: pointer; }
+  .plot .hit:hover + .dot, .plot .hit:focus + .dot { stroke: var(--ink); stroke-width: 2; }
+  .plot .empty { fill: var(--muted); font-family: var(--sans); font-size: 13px; }
+  .fill-observation { fill: var(--obs); }
+  .fill-theory { fill: var(--theory); }
+  .fill-both { fill: var(--both); }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+
+  /* ---------- controls ---------- */
+  .controls { display: grid; gap: .85rem; margin-bottom: 1.5rem; }
+  .search {
+    width: 100%;
+    padding: .7rem .9rem;
+    border-radius: .6rem;
+    border: 1px solid var(--line);
+    background: var(--raised);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+  }
+  .search::placeholder { color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .row.scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin: 0 -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem; }
+  .row.scroll::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none;
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .4rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    font-size: .88rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--night); border-color: var(--ink); }
+  .chip .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chip[aria-pressed="true"] .n { color: inherit; opacity: .7; }
+  .swatch { width: .6rem; height: .6rem; border-radius: 50%; flex: none; }
+  .sw-observation { background: var(--obs); }
+  .sw-theory { background: var(--theory); }
+  .sw-both { background: var(--both); }
+  .chip.type { font-weight: 700; }
+  .chip.new-chip { border-color: var(--obs); }
+  .summary { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; color: var(--muted); font-size: .9rem; }
+  .linklike { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; color: var(--ink); font-size: .9rem; }
+
+  /* ---------- timeline ---------- */
+  .month { margin-top: 1.75rem; }
+  .month h2 {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin: 0; padding: .6rem 0 .5rem;
+    background: var(--night);
+    border-bottom: 1px solid var(--line);
+    font-family: var(--serif); font-weight: 500; font-size: 1.3rem;
+  }
+  .month h2 span { font-family: var(--sans); font-weight: 400; font-size: .85rem; color: var(--muted); }
+  .paper {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    column-gap: .9rem;
+    padding: 1.25rem 0 .25rem;
+    scroll-margin-top: 3.5rem;
+    border-radius: .5rem;
+    transition: background-color .6s ease;
+  }
+  .paper.flash { background: var(--flash); box-shadow: 0 0 0 .6rem var(--flash); }
+  .rail { position: relative; text-align: center; }
+  .rail::after { content: ""; position: absolute; top: 2.6rem; bottom: -1.5rem; left: 50%; border-left: 1px solid var(--line); }
+  .paper:last-child .rail::after { display: none; }
+  .day { display: block; font-family: var(--serif); font-size: 1.45rem; line-height: 1; font-variant-numeric: lining-nums; }
+  .rail .swatch { display: block; margin: .45rem auto 0; }
+  .paper h3 { font-family: var(--serif); font-weight: 500; font-size: 1.14rem; line-height: 1.32; margin: 0 0 .35rem; }
+  .paper h3 a { text-decoration: none; }
+  .paper h3 a:hover { text-decoration: underline; }
+  .authors { color: var(--muted); font-size: .88rem; margin: 0 0 .5rem; }
+  .authors button { background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; font-size: inherit; }
+  .meta { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .82rem; color: var(--muted); margin-bottom: .6rem; }
+  .meta .kind { font-weight: 700; }
+  .kind-observation { color: var(--obs); }
+  .kind-theory { color: var(--theory); }
+  .kind-both { color: var(--both); }
+  .meta .new { color: var(--night); background: var(--obs); border-radius: .3rem; padding: 0 .4rem; font-weight: 700; }
+  .meta .jref { font-style: italic; }
+  .abstract {
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    line-height: 1.6;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+  .paper.open .abstract { display: block; -webkit-line-clamp: unset; overflow: visible; }
+  .abstract .katex, .paper h3 .katex { font-size: 1em; }
+  .links { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin: .65rem 0 0; font-size: .9rem; }
+  .links a, .links button { padding: .3rem 0; }
+  .links button { background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+  .links .toggle { color: var(--muted); }
+
+  .empty-state { border: 1px dashed var(--line); border-radius: .75rem; padding: 1.5rem; margin-top: 1.5rem; }
+  .empty-state h2 { font-family: var(--serif); font-weight: 500; font-size: 1.25rem; margin: 0 0 .5rem; }
+  .empty-state p { margin: 0 0 .5rem; }
+
+  footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  footer p { margin: 0 0 .6rem; max-width: 38rem; }
+
+  @media (min-width: 640px) {
+    main { padding-top: 4rem; }
+    .paper { grid-template-columns: 3.2rem 1fr; column-gap: 1.25rem; }
+    .row.scroll { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .paper { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Quenched early</h1>
+    <p class="lede">Papers on galaxies that stopped forming stars before z&nbsp;=&nbsp;3: what JWST has found, and how theory tries to explain it.</p>
+    <p class="status" id="status">Loading papers…</p>
+  </header>
+
+  <figure class="frontier" id="frontier">
+    <div class="plot" id="plot"></div>
+    <figcaption>Each dot is a paper, placed by its arXiv date and the redshift its title or abstract quotes. Tap a dot to read it.</figcaption>
+  </figure>
+
+  <section class="controls" aria-label="Filter papers">
+    <input class="search" id="q" type="search" placeholder="Search titles, authors and abstracts" autocomplete="off" aria-label="Search papers">
+    <div class="row" id="types"></div>
+    <div class="row scroll" id="tags"></div>
+    <div class="row" id="toggles"></div>
+    <div class="summary"><span id="count"></span><button class="linklike" id="clear" hidden>Clear filters</button></div>
+  </section>
+
+  <div id="list" aria-live="polite"></div>
+
+  <footer>
+    <p>Updated every morning from arXiv (astro-ph.GA and astro-ph.CO). A paper is kept when its title or abstract talks about quiescent, quenched or post-starburst galaxies at z ≳ 3. The observation and theory labels are automatic; to correct one, or to add or hide a paper, edit <code>overrides.json</code> in the <a id="repo" href="#">repository</a>.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const TYPE = {
+    observation: { label: "Observations", single: "Observation" },
+    theory: { label: "Theory & simulations", single: "Theory & simulation" },
+    both: { label: "Both", single: "Observation + theory" },
+  };
+  const TAG_ORDER = ["AGN & black holes", "Feedback & outflows", "Star-formation histories", "Number densities & ΛCDM",
+    "Spectroscopy", "Structure & kinematics", "Environment & protoclusters", "Dust & gas", "Mini-quenching & low mass", "Post-starbursts"];
+  const LS_KEY = "quenched-early:last-visit";
+  const S = { q: "", type: null, tag: null, core: false, onlyNew: false, expandAll: false };
+  let PAPERS = [], META = {}, STATUS = null, PREV_VISIT = null, NEW_COUNT = 0;
+
+  const $ = (id) => document.getElementById(id);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
+  const nowStamp = () => new Date().toISOString().slice(0, 19) + "Z";
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ---------- LaTeX ----------
+  const KATEX_OPTS = { throwOnError: false, strict: false, output: "html",
+    macros: { "\\AA": "\\text{Å}", "\\msun": "M_\\odot", "\\Msun": "M_\\odot", "\\mstar": "M_\\star" } };
+  function tex(s) {
+    if (!window.katex) return esc(s);
+    const re = /\$([^$]+)\$/g;
+    let out = "", i = 0, m;
+    while ((m = re.exec(s))) {
+      out += esc(s.slice(i, m.index));
+      try { out += window.katex.renderToString(m[1], KATEX_OPTS); } catch (e) { out += esc(m[0]); }
+      i = m.index + m[0].length;
+    }
+    return out + esc(s.slice(i));
+  }
+  function plain(s) {
+    return s.replace(/\\(sim|approx)/g, "~").replace(/\\gtrsim/g, "≳").replace(/\\lesssim/g, "≲")
+      .replace(/\\odot/g, "☉").replace(/\\(mathrm|rm|text)\s*/g, "").replace(/[${}\\]/g, "").replace(/\s+/g, " ");
+  }
+
+  // ---------- data ----------
+  async function load() {
+    PREV_VISIT = lsGet(LS_KEY);
+    const leave = () => lsSet(LS_KEY, nowStamp());
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") leave(); });
+    window.addEventListener("pagehide", leave);
+
+    const repo = repoUrl();
+    if (repo) $("repo").href = repo; else $("repo").removeAttribute("href");
+
+    try {
+      const res = await fetch("papers.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      PAPERS = data.papers || [];
+      META = data.meta || {};
+    } catch (e) {
+      $("status").textContent = "";
+      $("list").innerHTML = `<div class="empty-state"><h2>The paper list didn't load</h2><p>papers.json could not be read. Open this page through its GitHub Pages address rather than as a file on your computer, then reload.</p></div>`;
+      $("frontier").hidden = true;
+      return;
+    }
+    try {
+      const r = await fetch("status.json", { cache: "no-cache" });
+      if (r.ok) STATUS = await r.json();
+    } catch (e) { /* optional */ }
+
+    for (const p of PAPERS) {
+      p._hay = (p.title + " " + p.authors.join(" ") + " " + p.abstract + " " + p.id).toLowerCase();
+      p._new = !!(PREV_VISIT && p.added && p.added > PREV_VISIT);
+    }
+    NEW_COUNT = PAPERS.filter((p) => p._new).length;
+    renderStatus();
+    renderControls();
+    render();
+    if (location.hash.startsWith("#p-")) goTo(decodeURIComponent(location.hash.slice(3)), false);
+  }
+
+  function repoUrl() {
+    const host = location.hostname;
+    if (!host.endsWith(".github.io")) return "";
+    const owner = host.replace(".github.io", "");
+    const seg = location.pathname.split("/").filter(Boolean)[0];
+    return `https://github.com/${owner}/${seg && !seg.includes(".") ? seg : host}`;
+  }
+
+  function renderStatus() {
+    const since = new Date((META.start_date || "2022-07-01") + "T00:00:00Z")
+      .toLocaleDateString(undefined, { month: "long", year: "numeric", timeZone: "UTC" });
+    let t = `${PAPERS.length} papers since ${since}.`;
+    if (STATUS && STATUS.last_checked) {
+      const d = new Date(STATUS.last_checked);
+      t += ` Last checked ${d.toLocaleString(undefined, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}.`;
+    }
+    $("status").textContent = t;
+  }
+
+  // ---------- filters ----------
+  function matches(p, skipType) {
+    if (!skipType && S.type && p.type !== S.type) return false;
+    if (S.tag && !(p.tags || []).includes(S.tag)) return false;
+    if (S.core && !p.core) return false;
+    if (S.onlyNew && !p._new) return false;
+    if (S.q) {
+      for (const w of S.q.toLowerCase().split(/\s+/).filter(Boolean)) if (!p._hay.includes(w)) return false;
+    }
+    return true;
+  }
+
+  function renderControls() {
+    const counts = { observation: 0, theory: 0, both: 0 };
+    const tagCounts = {};
+    for (const p of PAPERS) {
+      counts[p.type] = (counts[p.type] || 0) + 1;
+      for (const t of p.tags || []) tagCounts[t] = (tagCounts[t] || 0) + 1;
+    }
+    $("types").innerHTML = Object.keys(TYPE).map((k) =>
+      `<button class="chip type" data-type="${k}" aria-pressed="${S.type === k}"><span class="swatch sw-${k}"></span>${TYPE[k].label} <span class="n">${counts[k] || 0}</span></button>`).join("");
+    $("tags").innerHTML = TAG_ORDER.filter((t) => tagCounts[t]).map((t) =>
+      `<button class="chip" data-tag="${esc(t)}" aria-pressed="${S.tag === t}">${esc(t)} <span class="n">${tagCounts[t]}</span></button>`).join("");
+    $("toggles").innerHTML =
+      (NEW_COUNT ? `<button class="chip new-chip" data-toggle="onlyNew" aria-pressed="${S.onlyNew}">New since your last visit <span class="n">${NEW_COUNT}</span></button>` : "") +
+      `<button class="chip" data-toggle="core" aria-pressed="${S.core}">Quenching in the title</button>` +
+      `<button class="chip" data-toggle="expandAll" aria-pressed="${S.expandAll}">Show full abstracts</button>`;
+  }
+
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.type) { S.type = S.type === b.dataset.type ? null : b.dataset.type; update(); }
+    else if (b.dataset.tag) { S.tag = S.tag === b.dataset.tag ? null : b.dataset.tag; update(); }
+    else if (b.dataset.toggle) { S[b.dataset.toggle] = !S[b.dataset.toggle]; update(); }
+    else if (b.id === "clear") { Object.assign(S, { q: "", type: null, tag: null, core: false, onlyNew: false }); $("q").value = ""; update(); }
+    else if (b.classList.contains("toggle")) {
+      const el = b.closest(".paper"); el.classList.toggle("open");
+      b.textContent = el.classList.contains("open") ? "Show less" : "Full abstract";
+      b.setAttribute("aria-expanded", el.classList.contains("open"));
+    }
+    else if (b.classList.contains("more-authors")) {
+      const el = b.closest(".authors"); el.querySelector(".a-rest").hidden = false; b.remove();
+    }
+    else if (b.classList.contains("cite")) copyBib(b);
+  });
+
+  let qTimer;
+  $("q").addEventListener("input", (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { S.q = e.target.value.trim(); render(); syncClear(); }, 140); });
+
+  function update() { renderControls(); render(); syncClear(); }
+  function syncClear() { $("clear").hidden = !(S.q || S.type || S.tag || S.core || S.onlyNew); }
+
+  // ---------- list ----------
+  const monthFmt = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric", timeZone: "UTC" });
+
+  function render() {
+    const shown = PAPERS.filter((p) => matches(p));
+    drawPlot(shown);
+    $("count").textContent = shown.length === PAPERS.length ? `${PAPERS.length} papers` : `Showing ${shown.length} of ${PAPERS.length} papers`;
+
+    if (!PAPERS.length) {
+      $("list").innerHTML = `<div class="empty-state"><h2>No papers yet</h2><p>The first daily run fills this page with everything since ${esc(META.start_date || "July 2022")}.</p><p>To run it now, open the repository on GitHub, go to Actions, choose Update tracker, and press Run workflow. It takes a few minutes.</p></div>`;
+      return;
+    }
+    if (!shown.length) {
+      $("list").innerHTML = `<div class="empty-state"><h2>No papers match these filters</h2><p>Try fewer words, or clear the filters to see everything.</p></div>`;
+      return;
+    }
+    const groups = new Map();
+    for (const p of shown) {
+      const k = p.published.slice(0, 7);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(p);
+    }
+    let html = "";
+    for (const [k, ps] of groups) {
+      const [y, m] = k.split("-").map(Number);
+      html += `<section class="month"><h2>${monthFmt.format(new Date(Date.UTC(y, m - 1, 1)))}<span>${ps.length} ${ps.length === 1 ? "paper" : "papers"}</span></h2>`;
+      html += ps.map(entry).join("");
+      html += `</section>`;
+    }
+    $("list").innerHTML = html;
+  }
+
+  function authorsHTML(a) {
+    if (a.length <= 5) return esc(a.join(", "));
+    return `${esc(a.slice(0, 3).join(", "))}<span class="a-rest" hidden>, ${esc(a.slice(3).join(", "))}</span> <button class="more-authors">and ${a.length - 3} more</button>`;
+  }
+
+  function entry(p) {
+    if (p._t === undefined) { p._t = tex(p.title); p._a = tex(p.abstract); }
+    const abs = `https://arxiv.org/abs/${p.id}`;
+    const open = S.expandAll ? " open" : "";
+    const long = p.abstract.length > 300 && !S.expandAll;
+    const meta = [
+      `<span class="kind kind-${p.type}">${TYPE[p.type] ? TYPE[p.type].single : esc(p.type)}</span>`,
+      p._new ? `<span class="new">New</span>` : "",
+      p.z ? `<span>z ≈ ${p.z}</span>` : "",
+      p.journal_ref ? `<span class="jref">${esc(p.journal_ref)}</span>` : "",
+      (p.tags || []).length ? `<span>${esc(p.tags.join(", "))}</span>` : "",
+    ].join("");
+    return `<article class="paper${open}" id="p-${esc(p.id)}">
+      <div class="rail"><span class="day">${Number(p.published.slice(8, 10))}</span><span class="swatch sw-${p.type}" aria-hidden="true"></span></div>
+      <div>
+        <h3><a href="${abs}" target="_blank" rel="noopener">${p._t}</a></h3>
+        <p class="authors">${authorsHTML(p.authors)}</p>
+        <div class="meta">${meta}</div>
+        <p class="abstract">${p._a}</p>
+        <div class="links">
+          ${long ? `<button class="toggle" aria-expanded="false">Full abstract</button>` : ""}
+          <a href="${abs}" target="_blank" rel="noopener">arXiv ${esc(p.id)}</a>
+          <a href="https://arxiv.org/pdf/${esc(p.id)}" target="_blank" rel="noopener">PDF</a>
+          <a href="https://ui.adsabs.harvard.edu/abs/arXiv:${esc(p.id)}/abstract" target="_blank" rel="noopener">ADS</a>
+          ${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">Journal</a>` : ""}
+          <button class="cite" data-id="${esc(p.id)}">Copy BibTeX</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function goTo(id, smooth = true) {
+    const el = document.getElementById("p-" + id);
+    if (!el) return;
+    el.classList.add("open");
+    const t = el.querySelector(".toggle"); if (t) { t.textContent = "Show less"; t.setAttribute("aria-expanded", "true"); }
+    el.scrollIntoView({ behavior: smooth && !reduceMotion ? "smooth" : "auto", block: "start" });
+    el.classList.add("flash");
+    setTimeout(() => el.classList.remove("flash"), 1800);
+  }
+
+  // ---------- BibTeX ----------
+  function bibtex(p) {
+    const year = p.published.slice(0, 4);
+    const first = ((p.authors[0] || "Anon").split(/\s+/).pop() || "Anon").normalize("NFD").replace(/[^A-Za-z]/g, "");
+    const authors = p.authors.map((n) => { const parts = n.trim().split(/\s+/); const last = parts.pop(); return parts.length ? `${last}, ${parts.join(" ")}` : last; }).join(" and ");
+    const lines = [
+      `@ARTICLE{${first}${year}_${p.id.replace(/\D/g, "")},`,
+      `  author = {${authors}},`,
+      `  title = "{${p.title}}",`,
+      `  journal = {arXiv e-prints},`,
+      `  year = ${year},`,
+      `  eprint = {${p.id}},`,
+      `  archivePrefix = {arXiv},`,
+      `  primaryClass = {${p.primary || "astro-ph.GA"}},`,
+    ];
+    if (p.doi) lines.push(`  doi = {${p.doi}},`);
+    if (p.journal_ref) lines.push(`  note = {${p.journal_ref}},`);
+    lines.push("}");
+    return lines.join("\n");
+  }
+  async function copyBib(btn) {
+    const p = PAPERS.find((x) => x.id === btn.dataset.id);
+    if (!p) return;
+    const text = bibtex(p);
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+      ta.remove();
+    }
+    btn.textContent = ok ? "Copied" : "Copy failed";
+    setTimeout(() => (btn.textContent = "Copy BibTeX"), 1600);
+  }
+
+  // ---------- redshift plot ----------
+  function drawPlot(shown) {
+    const box = $("plot");
+    const W = Math.max(280, box.clientWidth || 600);
+    const H = W < 500 ? 210 : 250;
+    const m = { l: 30, r: 8, t: 24, b: 24 };
+    const start = new Date((META.start_date || "2022-07-01") + "T00:00:00Z").getTime();
+    const end = Date.now();
+    const pts = shown.filter((p) => typeof p.z === "number" && p.z >= 3);
+    const zTop = Math.min(14, Math.max(8, Math.ceil(Math.max(3, ...pts.map((p) => p.z)) + 0.5)));
+    const x = (t) => m.l + (W - m.l - m.r) * (t - start) / (end - start);
+    const y = (z) => H - m.b - (H - m.t - m.b) * (z - 3) / (zTop - 3);
+
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Redshift quoted by each paper against its arXiv date">`;
+    const step = zTop > 10 ? 2 : 1;
+    for (let z = 3; z <= zTop; z += step) {
+      s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(z)}" y2="${y(z)}" opacity="${z === 3 ? 1 : .45}"/>`;
+      s += `<text class="axis-label" x="${m.l - 8}" y="${y(z) + 4}" text-anchor="end">${z}</text>`;
+    }
+    s += `<text class="z-label" x="${m.l - 8}" y="${m.t - 12}" text-anchor="end">z</text>`;
+    const y0 = new Date(start).getUTCFullYear(), y1 = new Date(end).getUTCFullYear();
+    for (let yr = y0 + 1; yr <= y1; yr++) {
+      const xx = x(Date.UTC(yr, 0, 1));
+      s += `<line class="grid" x1="${xx}" x2="${xx}" y1="${m.t}" y2="${H - m.b}" opacity=".45"/>`;
+      s += `<text class="axis-label" x="${xx}" y="${H - 6}" text-anchor="middle">${yr}</text>`;
+    }
+    if (!pts.length) {
+      s += `<text class="empty" x="${W / 2}" y="${H / 2}" text-anchor="middle">${PAPERS.length ? "No quoted redshifts for these filters" : "Papers appear here after the first daily run"}</text>`;
+    }
+    for (const p of pts.slice().reverse()) {
+      const cx = x(new Date(p.published + "T12:00:00Z").getTime()).toFixed(1), cy = y(Math.min(p.z, zTop)).toFixed(1);
+      s += `<g><circle class="hit" data-go="${esc(p.id)}" cx="${cx}" cy="${cy}" r="10" tabindex="0" role="button" aria-label="${esc(plain(p.title))}, z ${p.z}"><title>${esc(plain(p.title))} (z ≈ ${p.z})</title></circle><circle class="dot fill-${p.type}" cx="${cx}" cy="${cy}" r="3.6" pointer-events="none"/></g>`;
+    }
+    s += `</svg>`;
+    box.innerHTML = s;
+  }
+
+  $("plot").addEventListener("click", (e) => { const c = e.target.closest("[data-go]"); if (c) goTo(c.dataset.go); });
+  $("plot").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.dataset.go) { e.preventDefault(); goTo(e.target.dataset.go); } });
+  let lastW = 0;
+  new ResizeObserver(() => { const w = $("plot").clientWidth; if (Math.abs(w - lastW) > 4 && PAPERS) { lastW = w; drawPlot(PAPERS.filter((p) => matches(p))); } }).observe($("plot"));
+
+  window.addEventListener("DOMContentLoaded", load);
+})();
+</script>
+</body>
+</html>
