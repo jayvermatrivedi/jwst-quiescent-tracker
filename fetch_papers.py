@@ -66,7 +66,7 @@ NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "").strip()
 NTFY_TOKEN = os.environ.get("NTFY_TOKEN", "").strip()  # only for protected topics
 PAGE_SIZE = int(os.environ.get("ARXIV_PAGE_SIZE", "500"))
 API_PAUSE = float(os.environ.get("ARXIV_PAUSE", "3.2"))  # arXiv asks for >= 3 s between calls
-RETRY_BASE = float(os.environ.get("ARXIV_RETRY_BASE", "10"))  # seconds; doubles on each retry
+RETRY_BASE = float(os.environ.get("ARXIV_RETRY_BASE", "30"))  # seconds; doubles on each retry
 USER_AGENT = "quenched-early-tracker/1.0 (personal research literature tracker)"
 
 # ----------------------------------------------------------------------------
@@ -85,7 +85,7 @@ def log(*parts):
     print(*parts, flush=True)
 
 
-def api_get(params: dict, tries: int = 5) -> bytes:
+def api_get(params: dict, tries: int = 6) -> bytes:
     """GET the arXiv API politely, with retries and backoff."""
     global _last_call
     url = ARXIV_API + "?" + urllib.parse.urlencode(params)
@@ -106,7 +106,7 @@ def api_get(params: dict, tries: int = 5) -> bytes:
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as err:
             delay = RETRY_BASE * 2 ** attempt
             log(f"  arXiv unreachable ({err}); retrying in {delay}s")
-        time.sleep(min(delay, 180))
+        time.sleep(min(delay, 300))
     raise RuntimeError("arXiv API did not answer after several attempts")
 
 
@@ -553,6 +553,15 @@ def main() -> int:
             if e["published"] >= recent_cutoff and aid not in include:
                 new_papers.append(db[aid])
             log(f"  + {aid} [{info['type']}] {detex(e['title'])[:90]}")
+
+    # Stored papers arXiv didn't return this run are re-checked from their saved title and
+    # abstract, so a filter change applies to the whole archive even when arXiv is rate-limiting.
+    for aid, p in list(db.items()):
+        if aid in fetched or aid in include:
+            continue
+        if not assess(p)["keep"]:
+            del db[aid]
+            dropped += 1
 
     for aid in exclude:
         db.pop(aid, None)
