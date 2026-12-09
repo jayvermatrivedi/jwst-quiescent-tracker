@@ -564,7 +564,8 @@ def main() -> int:
         title="Quenched early",
         start_date=START_DATE,
         categories=CATEGORIES,
-        backfill_done=bool(meta.get("backfill_done")) or (full_scan and failures == 0),
+        # A full scan that lost a window stays unfinished, so the next run scans everything again.
+        backfill_done=(failures == 0) if full_scan else bool(meta.get("backfill_done")),
         last_change=now_iso if new_papers or first_run else meta.get("last_change", now_iso),
     )
     save_papers(db, meta)

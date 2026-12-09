@@ -191,6 +191,42 @@
   .empty-state h2 { font-family: var(--serif); font-weight: 500; font-size: 1.25rem; margin: 0 0 .5rem; }
   .empty-state p { margin: 0 0 .5rem; }
 
+  /* ---------- state of the field ---------- */
+  .field-btn {
+    margin-top: 1rem;
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .55rem 1rem;
+    border: 1px solid var(--obs);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-size: .95rem;
+    cursor: pointer;
+  }
+  .field-btn:hover { background: var(--flash); }
+  .field-btn .chev { transition: transform .2s; display: inline-block; }
+  .field-btn[aria-expanded="true"] .chev { transform: rotate(90deg); }
+  .field {
+    margin: 1.5rem 0 0;
+    padding: 1.25rem 1.25rem .5rem;
+    border: 1px solid var(--line);
+    border-radius: .9rem;
+    background: var(--raised);
+  }
+  .field h2 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; margin: 0 0 .75rem; }
+  .field h3 { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; margin: 1.5rem 0 .6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .field .headline { font-family: var(--serif); font-size: 1.08rem; line-height: 1.55; margin: 0 0 .5rem; }
+  .field ul { list-style: none; padding: 0; margin: 0; }
+  .field li { margin: 0 0 1rem; }
+  .field li > strong { display: block; margin-bottom: .2rem; }
+  .field li p { margin: .15rem 0; }
+  .field .lbl { color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; margin-right: .35rem; }
+  .field .refs { display: flex; flex-wrap: wrap; gap: .2rem .6rem; margin-top: .3rem; font-size: .85rem; }
+  .field .refs button, .field .refs a { background: none; border: 0; padding: 0; cursor: pointer; color: var(--muted); text-decoration: underline; text-underline-offset: .2em; font-size: .85rem; }
+  .field .refs button:hover, .field .refs a:hover { color: var(--ink); }
+  .field .fine { color: var(--muted); font-size: .82rem; margin: 1.25rem 0 .75rem; }
+  .field .katex { font-size: 1em; }
+
   footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
   footer p { margin: 0 0 .6rem; max-width: 38rem; }
 
@@ -210,7 +246,10 @@
     <h1>Quenched early</h1>
     <p class="lede">Papers on galaxies that stopped forming stars before z&nbsp;=&nbsp;3: what JWST has found, and how theory tries to explain it.</p>
     <p class="status" id="status">Loading papers…</p>
+    <button class="field-btn" id="field-btn" aria-expanded="false" aria-controls="field"><span class="chev" aria-hidden="true">›</span> State of the field</button>
   </header>
+
+  <section class="field" id="field" hidden aria-label="State of the field"></section>
 
   <figure class="frontier" id="frontier">
     <div class="plot" id="plot"></div>
@@ -375,6 +414,8 @@
       const el = b.closest(".authors"); el.querySelector(".a-rest").hidden = false; b.remove();
     }
     else if (b.classList.contains("cite")) copyBib(b);
+    else if (b.id === "field-btn") toggleField();
+    else if (b.dataset.ref) jumpTo(b.dataset.ref);
   });
 
   let qTimer;
@@ -459,6 +500,73 @@
     el.scrollIntoView({ behavior: smooth && !reduceMotion ? "smooth" : "auto", block: "start" });
     el.classList.add("flash");
     setTimeout(() => el.classList.remove("flash"), 1800);
+  }
+
+  // A cited paper may be hidden by the current filters: clear them first.
+  function jumpTo(id) {
+    if (!document.getElementById("p-" + id)) {
+      Object.assign(S, { q: "", type: null, tag: null, core: false, onlyNew: false });
+      $("q").value = "";
+      update();
+    }
+    goTo(id);
+  }
+
+  // ---------- state of the field ----------
+  let FIELD = undefined; // undefined: not fetched yet; null: not available
+  async function toggleField() {
+    const btn = $("field-btn"), box = $("field");
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", open);
+    box.hidden = !open;
+    if (!open) return;
+    if (FIELD === undefined) {
+      box.innerHTML = `<p class="fine">Loading…</p>`;
+      try {
+        const r = await fetch("summary.json", { cache: "no-cache" });
+        FIELD = r.ok ? await r.json() : null;
+      } catch (e) { FIELD = null; }
+    }
+    box.innerHTML = FIELD ? fieldHTML(FIELD) : `<h2>State of the field</h2>
+      <p>No summary has been written yet. It is produced by Claude from all the abstracts on this page, once a week when new papers have arrived.</p>
+      <p class="fine">To turn it on, add an <code>ANTHROPIC_API_KEY</code> repository secret, then run the workflow with "Rewrite the State of the field summary now" ticked.</p>`;
+  }
+
+  function refLabel(p) {
+    const parts = (p.authors[0] || "Anon").trim().split(/\s+/);
+    let i = parts.length - 1; // keep surname particles: "de Graaff", "van Dokkum"
+    while (i > 0 && /^(de|van|von|der|den|da|di|du|del|della|le|la|dos|das|ter|ten)$/i.test(parts[i - 1])) i--;
+    const last = parts.slice(i).join(" ");
+    return `${last}${p.authors.length > 1 ? " et al." : ""} ${p.published.slice(0, 4)}`;
+  }
+  function refsHTML(ids) {
+    if (!ids || !ids.length) return "";
+    const byId = new Map(PAPERS.map((p) => [p.id, p]));
+    return `<div class="refs">${ids.map((id) => {
+      const p = byId.get(id);
+      return p
+        ? `<button data-ref="${esc(id)}" title="${esc(plain(p.title))}">${esc(refLabel(p))}</button>`
+        : `<a href="https://arxiv.org/abs/${esc(id)}" target="_blank" rel="noopener">arXiv ${esc(id)}</a>`;
+    }).join("")}</div>`;
+  }
+  const lbl = (name, text) => text ? `<p><span class="lbl">${name}</span>${tex(text)}</p>` : "";
+
+  function fieldHTML(f) {
+    const list = (items, fn) => items && items.length ? `<ul>${items.map((it) => `<li>${fn(it)}${refsHTML(it.papers)}</li>`).join("")}</ul>` : "";
+    const meta = f.meta || {};
+    const when = meta.generated ? new Date(meta.generated).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : "";
+    return `<h2>State of the field</h2>
+      <p class="headline">${tex(f.headline || "")}</p>
+      <h3>What we know now</h3>
+      ${list(f.status, (s) => `<strong>${tex(s.point)}</strong><p>${tex(s.detail)}</p>`)}
+      <h3>Models and how they explain it</h3>
+      ${list(f.models, (m) => `<strong>${tex(m.name)}</strong>${lbl("Mechanism", m.mechanism)}${lbl("Explains", m.explains)}${lbl("Struggles with", m.struggles)}`)}
+      <h3>What is explained, and how</h3>
+      ${list(f.explained, (e) => `<strong>${tex(e.finding)}</strong><p>${tex(e.how)}</p>`)}
+      <h3>Open questions</h3>
+      ${list(f.open_questions, (q) => `<strong>${tex(q.question)}</strong>${lbl("Why open", q.why_open)}${lbl("What would settle it", q.would_settle_it)}`)}
+      ${f.recent_shifts && f.recent_shifts.length ? `<h3>How the picture has shifted in the last year</h3>${list(f.recent_shifts, (r) => `<p>${tex(r.shift)}</p>`)}` : ""}
+      <p class="fine">Written by ${esc(meta.model || "Claude")} from the ${meta.n_papers || ""} abstracts on this page${when ? `, ${esc(when)}` : ""}. It is an automatic synthesis of abstracts, not a peer-reviewed review: check the cited papers before relying on a claim. Tap a reference to jump to the paper.</p>`;
   }
 
   // ---------- BibTeX ----------

@@ -14,11 +14,13 @@ on:
         description: "Re-scan everything since the start date"
         type: boolean
         default: false
+      refresh_summary:
+        description: "Rewrite the State of the field summary now"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: tracker
@@ -27,12 +29,13 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
       - name: Search arXiv and send alerts
         env:
@@ -46,11 +49,28 @@ jobs:
           [ "$FULL_BACKFILL" = "true" ] && args="$args --backfill"
           python3 fetch_papers.py $args
 
+      - name: Write the State of the field summary
+        # A failed summary must never stop the paper list from updating.
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REFRESH_SUMMARY: ${{ inputs.refresh_summary }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "No ANTHROPIC_API_KEY secret, so the State of the field summary is skipped."
+            exit 0
+          fi
+          pip install --quiet --disable-pip-version-check anthropic
+          args=""
+          [ "$REFRESH_SUMMARY" = "true" ] && args="--force"
+          python3 summarize_field.py $args
+
       - name: Save new papers to the repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add papers.json
+          if [ -f summary.json ]; then git add summary.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update papers ($(date -u +%F))"
           elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 3888000 ]; then
@@ -64,11 +84,26 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html papers.json _site/
-          if [ -f status.json ]; then cp status.json _site/; fi
+          for f in status.json summary.json; do
+            if [ -f "$f" ]; then cp "$f" _site/; fi
+          done
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  # Deploying in its own job, after the upload has finished, avoids the
+  # "No artifacts named github-pages were found" race seen when both share a job.
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4

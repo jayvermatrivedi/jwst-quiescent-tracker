@@ -22,6 +22,14 @@ The first run fills in everything since July 2022 without sending alerts. After 
 
 From then on it runs by itself every day.
 
+## State of the field summary
+
+The **State of the field** button at the top of the site opens a review of where the research stands: the current observational picture, the models proposed and what each explains or struggles with, which findings are now explained and how, the open questions, and how the picture has shifted over the past year. Every point links to the papers it rests on.
+
+`summarize_field.py` writes it by sending all the abstracts to Claude (Claude Opus 5.5) and saving the answer to `summary.json`. A static site can't call Claude when you click, because that would expose the API key, so the summary is prepared in advance by the workflow. It is rewritten once a week if new papers have arrived, or straight away if you run the workflow with **Rewrite the State of the field summary now** ticked.
+
+To turn it on, add a repository secret named `ANTHROPIC_API_KEY` (create a key at console.anthropic.com). Each rewrite reads roughly 150-180k tokens of abstracts and costs about $1, so weekly updates come to a few dollars a month. Without the secret, the button explains that no summary has been written yet. The summary is generated from abstracts only, so check the cited papers before relying on a claim.
+
 ## Adjusting it
 
 - **A paper was missed, or one doesn't belong:** add its arXiv ID to `include` or `exclude` in `overrides.json`.
