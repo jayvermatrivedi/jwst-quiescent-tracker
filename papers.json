@@ -7,9 +7,50 @@
    "astro-ph.CO"
   ],
   "backfill_done": true,
-  "last_change": "2026-12-09T08:47:44Z"
+  "last_change": "2026-12-10T17:20:26Z"
  },
  "papers": [
+  {
+   "id": "2612.13863",
+   "version": 1,
+   "title": "GLIMPSE-D: Both internal and environmental processes form the \"Bazaar\" Proto-BCG at $z=3.74$",
+   "authors": [
+    "Richard Pan",
+    "Danilo Marchesini",
+    "John Chisholm",
+    "Hakim Atek",
+    "Seiji Fujimoto",
+    "Rohan P. Naidu",
+    "Gabriel Brammer",
+    "Vasily Kokorev",
+    "Lukas J. Furtak",
+    "Tiger Yu-Yang Hsiao",
+    "Gourav Khullar",
+    "Damien Korber"
+   ],
+   "abstract": "Brightest cluster galaxies (BCGs) are thought to form most of their stars at $z>3$ in separate, gas-rich progenitors that later merge, yet few observations capture this short phase. We present \"The Bazaar\", a serendipitously discovered progenitor BCG at $z=3.74$ behind the cluster Abell S1063, observed with GLIMPSE NIRCam imaging and GLIMPSE-D NIRSpec spectroscopy. Five galaxies lie within $\\approx4''$ ($\\approx30$ kpc), and the three spectroscopically confirmed neighbors of the central galaxy lie well within the escape velocity of its halo. Prospector SED modeling gives a total stellar mass of $\\log M_\\star/M_\\odot=11.18^{+0.19}_{-0.15}$ and a halo mass of $\\log M_{\\rm h}/M_\\odot\\gtrsim12.4$, on the median track of simulated progenitor BCGs. Each member shows a different process. GLIMPSE-12654 is a compact, dusty galaxy that has recently quenched from the inside out, with AGN-like line ratios and tentative redshifted Na I D absorption that may trace inflowing gas. GLIMPSE-12657 is a merging, gas-rich neighbor that hosts a broad-line AGN with $\\log M_{\\rm BH}/M_\\odot=7.26\\pm0.06$, on the local scaling relations, and broad, blueshifted He I $\\lambda10830$ emission and tentative absorption. GLIMPSE-12645 is a low-mass satellite with a possible tidal tail that is being stripped, GLIMPSE-12656 is another low-mass satellite that is quenched, and gas 4.8 kpc from the central galaxy, GLIMPSE-12658, shows line ratios typical of shocks, which may trace a hot halo. Such short-lived phases are unlikely to coincide by chance. Instead, the compact merger synchronizes them and causally connects the internal quenching of the massive members with the environmental quenching of the low-mass satellites, within a single halo only $\\approx1.7$ Gyr after the Big Bang.",
+   "published": "2026-12-08",
+   "updated": "2026-12-08",
+   "primary": "astro-ph.GA",
+   "categories": [
+    "astro-ph.GA"
+   ],
+   "comment": "25 pages, 9 figures, 3 tables. Submitted to ApJ",
+   "journal_ref": "",
+   "doi": "",
+   "type": "observation",
+   "tags": [
+    "AGN & black holes",
+    "Spectroscopy",
+    "Structure & kinematics",
+    "Environment & protoclusters",
+    "Dust & gas",
+    "Mini-quenching & low mass"
+   ],
+   "core": false,
+   "z": 3.74,
+   "added": "2026-12-10T17:20:26Z"
+  },
   {
    "id": "2612.12028",
    "version": 1,
