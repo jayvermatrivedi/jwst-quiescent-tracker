@@ -7,9 +7,43 @@
    "astro-ph.CO"
   ],
   "backfill_done": true,
-  "last_change": "2026-12-15T22:12:43Z"
+  "last_change": "2026-12-16T13:45:57Z"
  },
  "papers": [
+  {
+   "id": "2612.23227",
+   "version": 1,
+   "title": "JADES: How Star Formation Histories Trend with Large-Scale Environment Across 0.1 < z < 14",
+   "authors": [
+    "Tristen Shields",
+    "Yongda Zhu",
+    "Marcia Rieke",
+    "Andrew J. Bunker",
+    "Qiao Duan",
+    "Kevin Hainline",
+    "Yurina Nakazato",
+    "Christopher N. A. Willmer"
+   ],
+   "abstract": "Observations from JWST have revealed that high redshift galaxies go through bursts and quiescent periods in their star formation histories (SFHs). It is well-known that observed properties of galaxies are correlated with their environment, with star formation (and possibly bursty star formation) being among them. In this work, we use a simulation-based inference (SBI) approach for SED fitting to infer the SED parameters for ~105,000 galaxies within the GOODS-S field with photometric redshifts $0.1 < z < 14$. We train an SBI model to infer physical galaxy parameters from integrated photometry in 17 JWST/NIRCam filters, with the flexibility to account for missing coverage in different filters. Using the \"dense basis\" non-parametric SFHs to measure star formation averaged on different timescales, and weighted Gaussian kernel density estimation (KDE) with boundary correction to measure galaxy environment, we explore how star formation and the burstiness of SFHs correlate with environment across redshift and stellar mass. Stellar mass trends positively with environment at all redshifts. We find evidence for environmental quenching at $z < 2$ and $M_\\star > 10^8 M_{\\odot}$, while specific star formation trends positively with the environment at most stellar masses at $2 < z < 3$. The burstiness of SFHs, defined as the ratio of SFR in the last 10 Myr to the last 100 Myr, trends positively with the environment at low masses ($M_{\\star} < 10^{7.5} M_{\\odot}$) for redshifts $z < 3$, and at masses $10^7 < M_{\\star} < 10^9 M_{\\odot}$ for redshifts $z > 3$.",
+   "published": "2026-12-14",
+   "updated": "2026-12-14",
+   "primary": "astro-ph.GA",
+   "categories": [
+    "astro-ph.GA"
+   ],
+   "comment": "",
+   "journal_ref": "",
+   "doi": "",
+   "type": "observation",
+   "tags": [
+    "Star-formation histories",
+    "Environment & protoclusters",
+    "Mini-quenching & low mass"
+   ],
+   "core": false,
+   "z": 8.5,
+   "added": "2026-12-16T13:45:57Z"
+  },
   {
    "id": "2612.22850",
    "version": 1,
