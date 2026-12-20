@@ -1288,7 +1288,7 @@
   },
   {
    "id": "2610.06634",
-   "version": 1,
+   "version": 2,
    "title": "The star-forming past and quenching of brightest cluster galaxies in TNG-Cluster",
    "authors": [
     "Sunna Gottschewski",
@@ -1297,17 +1297,17 @@
     "Katrin Lehle",
     "Dylan Nelson"
    ],
-   "abstract": "The Brightest Cluster Galaxies (BCGs) in the most massive galaxy clusters of our Universe are, at present, mostly quiescent, elliptical, and red. However, their formation histories are unclear and likely different from those of massive ellipticals in lower-mass haloes. Simulations face the challenge of simultaneously requiring large volumes to sample massive clusters and sufficient resolution to model their stellar populations. Therefore, we make use of TNG-Cluster, one of the highest-resolution cosmological simulations of galaxy clusters, which returns 352 BCGs at $z=0$ with stellar masses $M_{*, <30 \\mathrm{pkpc}} = 10^{11.6-12.9} ~\\mathrm{M}_\\odot$ and total halo masses $M_{\\mathrm{200c}} = 10^{14.3-15.4}~\\mathrm{M}_\\odot$. 93 per cent of the BCGs are quenched at $z=0$, whereas at redshift $z>3$ all their main progenitors were still star forming. The star-formation histories of individual BCGs are complex, including multiple (re)quenching episodes. They rejuvenate on average $2.1 \\pm 1.8$ times since $z=3$. BCGs quench for the first time $9.9^{+0.9}_{-1.4} ~\\mathrm{Gyr}$ ago (10th-90th percentiles; $z=1.7^{+0.5}_{-0.5}$), while the last and final quenching event occurred $7.0^{+2.8}_{-5.0} ~\\mathrm{Gyr}$ ago ($z=0.8^{+0.8}_{-0.6}$). We find a large scatter in the halo, stellar, and SMBH masses at both first and last quenching, suggesting no characteristic mass at which quenching occurs. Instead, BCGs quench for the first time when the cumulative kinetic energy injected by their SMBH equals the BCG binding energy, corresponding to a delay of $2.3^{+1.2}_{-1.2} ~ \\mathrm{Gyr}$ after the first SMBH kinetic energy injection. Namely, TNG-Cluster BCGs quench when they experience significant gas expulsion. Our work shows that BCGs have complex and varied star-formation histories, with multiple rejuvenation episodes, but they ultimately quench due to SMBH feedback.",
+   "abstract": "The Brightest Cluster Galaxies (BCGs) in the most massive galaxy clusters of our Universe are, at present, mostly quiescent, elliptical, and red. However, their formation histories are unclear and likely different from those of massive ellipticals in lower-mass haloes. Simulations face the challenge of simultaneously requiring large volumes to sample massive clusters and sufficient resolution to model their stellar populations. Therefore, we make use of TNG-Cluster, one of the highest-resolution cosmological simulations of galaxy clusters, which returns 352 BCGs at $z=0$ with stellar masses $M_{*,<30 \\, pkpc}=10^{11.6-12.9}\\mathrm{M}_\\odot$ and total halo masses $M_{200c} =10^{14.3-15.4}\\mathrm{M}_\\odot$. 93 per cent of the BCGs are quenched at $z=0$, whereas at redshift $z>3$ all their main progenitors were still star-forming. The star-formation histories of individual BCGs are complex, including multiple (re)quenching episodes. They rejuvenate a median of 2 times since $z=3$, with 66 per cent experiencing 1--3 episodes of rejuvenation. BCGs quench for the first time $9.9^{+0.9}_{-1.4}\\mathrm{Gyr}$ ago (10th-90th percentiles; $z=1.7^{+0.5}_{-0.5}$), while the last and final quenching event occurred $7.0^{+2.8}_{-5.0} \\mathrm{Gyr}$ ago ($z=0.8^{+0.8}_{-0.6}$). We find a large scatter in the halo, stellar, and SMBH masses at both first and last quenching, suggesting no characteristic mass at which quenching occurs. Instead, BCGs quench for the first time when the cumulative kinetic energy injected by their SMBH equals the BCG binding energy, corresponding to a delay of $2.3^{+1.2}_{-1.2}~\\mathrm{Gyr}$ after the first SMBH kinetic energy injection. Namely, TNG-Cluster BCGs quench when they experience significant gas expulsion. Our work shows that BCGs have complex and varied star-formation histories, with multiple rejuvenation episodes, but they ultimately quench due to SMBH feedback.",
    "published": "2026-10-05",
-   "updated": "2026-10-05",
+   "updated": "2026-12-11",
    "primary": "astro-ph.GA",
    "categories": [
     "astro-ph.GA",
     "astro-ph.CO"
    ],
-   "comment": "15 pages, 7 Figures, submitted to MNRAS",
+   "comment": "16 pages, 7 Figures, accepted for publication in MNRAS",
    "journal_ref": "",
-   "doi": "",
+   "doi": "10.1093/mnras/stag2395",
    "type": "theory",
    "tags": [
     "AGN & black holes",
@@ -1634,7 +1634,7 @@
   },
   {
    "id": "2609.16187",
-   "version": 1,
+   "version": 2,
    "title": "Forged in Quenching: Morphological Transformation across Star-forming and Quiescent Galaxies in EAGLE",
    "authors": [
     "Kai Wang",
@@ -1658,12 +1658,12 @@
    ],
    "abstract": "The connection between morphology and quenching in central galaxies is well established, but its physical origin remains widely debated. We address this by tracing the main progenitor branches of $z=0$ star-forming and quiescent central galaxies in the EAGLE cosmological simulation from $z\\gtrsim4$. Their disc-to-total ratio and triaxiality tracks are indistinguishable until $z\\approx 1$-$2$, when both diverge concurrently with the onset of quenching, whereas the size and supermassive black hole (SMBH) mass differences are established earlier. We identify four physically distinct channels linking galaxy morphology and quenching. First, mergers cause size growth, rotation suppression, triaxiality increase, and SMBH growth, with the accumulated SMBH mass subsequently causes the quenching of galaxies. Second, with merger history controlled, galaxy morphology modulates SMBH growth throughout the star-forming phase: compact, dispersion-dominated galaxies grow their SMBHs faster and are preferentially quenched, producing the size and morphology differences between star-forming and quiescent galaxies. Third, at fixed stellar mass and SMBH mass, compactness further facilitates the quenching of galaxies. Fourth, disc instability transforms compact oblate discs into prolate systems, with substantial size growth and suppressed rotation but negligible stellar mass growth. This secular channel contributes about half of the prolate galaxy population around $M_{\\rm star}\\approx 10^{10.6}\\,\\rm M_\\odot$. Prior to quenching, the progenitors of quiescent galaxies already have smaller sizes, lower disc-to-total ratios, and more massive SMBHs than star-forming galaxies at the same epoch, by amounts comparable to their differences at $z=0$. Morphology therefore plays an active role in growing the SMBH and quenching the galaxy, rather than being passively inherited through progenitor bias.",
    "published": "2026-09-14",
-   "updated": "2026-09-14",
+   "updated": "2026-12-12",
    "primary": "astro-ph.GA",
    "categories": [
     "astro-ph.GA"
    ],
-   "comment": "20 pages, 17 + 1 figures, MNRAS in review",
+   "comment": "20 pages, 17 + 1 figures, MNRAS accepted",
    "journal_ref": "",
    "doi": "",
    "type": "theory",
@@ -2599,7 +2599,7 @@
   },
   {
    "id": "2606.17189",
-   "version": 1,
+   "version": 2,
    "title": "Exploring the Relationship Between Bars, Star Formation Activity, and Host Galaxy Properties from $\\mathbf{z \\sim 0}$ to $\\mathbf{z \\sim 2}$",
    "authors": [
     "Eden Wise",
@@ -2608,6 +2608,7 @@
     "Steven L. Finkelstein",
     "Micaela B. Bagley",
     "Marc Huertas-Company",
+    "Katherine Chworowsky",
     "Kartheik G. Iyer",
     "Elizabeth J. McGrath",
     "Natalia C. Villanueva",
@@ -2626,14 +2627,14 @@
     "Maxime Tarrasse",
     "L. Y. Aaron Yung"
    ],
-   "abstract": "We present the most comprehensive study to date of the relationship between bars, star formation, and galaxy properties from $z \\sim$ 0 to $z \\sim$ 2. We use a mass-complete sample of 1,171 galaxies from the JWST CEERS survey with $M_\\star > 10^{10} M_\\odot$ and repeat the analysis using COSMOS-Web data. Our results are: 1) At high redshift ($z \\sim$ $1-2$) barred galaxies tend to have high sSFRs and low Sérsic indices ($n \\leq 2$), while at low redshifts barred galaxies emerge with both low sSFR and higher $n$, suggestive of quiescent galaxies with bulges. 2) The fractional contribution of barred quiescent galaxies to the bar fraction rises steeply from $z \\sim$ 2 to $z \\sim$ 0, while that of barred actively star-forming galaxies falls. 3) The fraction of quiescent galaxies that are barred rises steeply over the last 10 Gyr. 4) Our empirical results show good agreement with the TNG50-1 simulations for bars with $a_{\\mathrm{bar}}$ $>$ 1.5 kpc. Our results allow for the possibility that bar-driven secular evolution may lead to quiescence and/or that bars are more likely to persist and grow in gas-poor, quiescent galaxies. The steep rise in the quiescent bar fraction over 10 Gyr may represent an evolutionary sequence whereby gas-rich disks at high redshift first develop short, dynamically young bars and over time, repeated bar-driven gas inflows lead to central starbursts and declining gas fractions that strengthen the bar as the galaxy transitions toward quiescence.",
+   "abstract": "We present the most comprehensive study to date of the relationship between bars, star formation, and galaxy properties from $z \\sim$ 0 to $z \\sim$ 2. We use a mass-complete sample of 1,171 galaxies from the JWST CEERS survey with $M_\\star > 10^{10}\\,M_\\odot$ and repeat the analysis using COSMOS-Web data. Our results are: 1) At high redshift ($z \\sim$ $1-2$) barred galaxies tend to have high sSFRs and low Sérsic indices ($n \\leq 2$), while at low redshifts barred galaxies emerge with both low sSFR and higher $n$, suggestive of quiescent galaxies with higher central light concentrations. 2) The fractional contribution of barred quiescent galaxies to the bar fraction rises steeply from $z \\sim$ 2 to $z \\sim$ 0, while that of barred actively star-forming galaxies falls. 3) The fraction of quiescent galaxies that are barred rises steeply over the last 10 Gyr. 4) Our empirical results show good agreement with the TNG50-1 simulations for bars with $a_{\\mathrm{bar}}$ $>$ 1.5 kpc. Our results suggest that bar-driven secular evolution may lead to quiescence and/or that bars are more likely to persist and grow in gas-poor, quiescent galaxies. The steep rise in the quiescent bar fraction over 10 Gyr may represent an evolutionary sequence whereby gas-rich disks at high redshift first develop short, dynamically young bars and over time, repeated bar-driven gas inflows lead to central starbursts and declining gas fractions that strengthen the bar as the galaxy transitions toward quiescence.",
    "published": "2026-06-15",
-   "updated": "2026-06-15",
+   "updated": "2026-12-16",
    "primary": "astro-ph.GA",
    "categories": [
     "astro-ph.GA"
    ],
-   "comment": "29 pages, 17 figures. Submitted to ApJ",
+   "comment": "30 pages, 17 figures. Accepted for publication in ApJ",
    "journal_ref": "",
    "doi": "",
    "type": "both",
