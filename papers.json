@@ -970,8 +970,8 @@
     "astro-ph.CO"
    ],
    "comment": "4 pages, 3 figures, Accepted for publication in A&A Letters",
-   "journal_ref": "",
-   "doi": "",
+   "journal_ref": "A&A 717, L3 (2027)",
+   "doi": "10.1051/0004-6361/202663697",
    "type": "observation",
    "tags": [
     "Spectroscopy",
@@ -1102,7 +1102,7 @@
   },
   {
    "id": "2610.19926",
-   "version": 2,
+   "version": 3,
    "title": "Sleeping or Dead? Probing the Quenching Mechanism of JWST Dormant Galaxies at z > 3 with ALMA",
    "authors": [
     "Mengyuan Xiao",
@@ -1127,12 +1127,12 @@
    ],
    "abstract": "JWST has revealed a population of \"dormant'' galaxies at z>3 with strong Balmer breaks and weak emission lines, whose star formation appears to have declined only recently. Whether these galaxies are undergoing a lasting transition toward quiescence or merely experiencing a temporary suppression of star formation remains unclear. We investigate their molecular gas content using archival ALMA observations of [CII]158um and CO rotational transitions. Starting from all publicly available JWST/NIRSpec prism observations and using joint spectrophotometric fitting, we construct a parent sample at z>3 and log(Mstar/Msun)>9.5 in the ALMA-accessible COSMOS, UDS, and GOODS-South fields. Our final sample comprises 6 dormant galaxies and 15 quiescent galaxies with ALMA constraints on their molecular gas content (mostly 3 sigma upper limits). We find that dormant galaxies exhibit systematically lower star formation rates averaged over the past 10Myr (SFR10Myr) than over the past 100Myr (SFR100Myr), supporting a recent rapid decline in their star formation. For the ~70% of the sample, including four of the six dormant galaxies, the molecular gas fraction lie ~0.3-2dex below those expected for main-sequence galaxies. The low gas fractions relative to the main sequence indicate that the well-constrained dormant galaxies have already reached a gas-poor state shortly after quenching and favor a scenario in which the rapid shutdown of star formation is associated with depletion or removal of the molecular gas reservoir, rather than primarily with suppressed star formation efficiency while retaining a substantial molecular gas reservoir. Our results suggest that, if no substantial gas replenishment occurs in the future, these dormant galaxies are more consistent with becoming \"dead'' than with being temporarily \"sleeping''.",
    "published": "2026-10-14",
-   "updated": "2026-12-04",
+   "updated": "2026-12-22",
    "primary": "astro-ph.GA",
    "categories": [
     "astro-ph.GA"
    ],
-   "comment": "20 pages, 13 figures, 3 tables (including Appendix). Revised following referee comments and resubmitted to A&A",
+   "comment": "20 pages, 13 figures, 3 tables (including Appendix). A&A accepted",
    "journal_ref": "",
    "doi": "",
    "type": "observation",
@@ -2539,8 +2539,8 @@
     "astro-ph.GA"
    ],
    "comment": "12 pages, 7 figures. Submitted to Astronomy & Astrophysics",
-   "journal_ref": "",
-   "doi": "",
+   "journal_ref": "A&A 717, A10 (2027)",
+   "doi": "10.1051/0004-6361/202661551",
    "type": "observation",
    "tags": [
     "AGN & black holes",
@@ -5249,8 +5249,8 @@
     "astro-ph.GA"
    ],
    "comment": "23 pages, 18 figures, accepted for publication in MNRAS",
-   "journal_ref": "",
-   "doi": "",
+   "journal_ref": "Mon Not R Astron Soc (2026)",
+   "doi": "10.1093/mnras/stag2229",
    "type": "observation",
    "tags": [
     "AGN & black holes",
