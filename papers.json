@@ -7,9 +7,37 @@
    "astro-ph.CO"
   ],
   "backfill_done": true,
-  "last_change": "2026-12-16T13:45:57Z"
+  "last_change": "2026-12-29T10:04:13Z"
  },
  "papers": [
+  {
+   "id": "2612.41487",
+   "version": 1,
+   "title": "RUBIES-EGS-9809 revisited: Radio, submillimetre and x-ray constraints on a dust-obscured quasar at z = 5.7",
+   "authors": [
+    "Subrata Ashe"
+   ],
+   "abstract": "RUBIES-EGS-9809 is a dust-obscured broad-line AGN at $z=5.70$ that has been interpreted as a quenching candidate. We re-examine it with previously unused archival data. Its SCUBA-2 counterpart has $S_{850}=2.30\\pm0.26$ mJy, about five times the value adopted previously; if the dust is heated by stars, the star-formation rate is $\\approx$300-1000 M$_\\odot$ yr$^{-1}$. Narrow H$α$ in an archival NIRCam slitless spectrum, fitted jointly with G395M H$β$, limits star formation seen through $A_V\\leq4.1$ mag to $<270$ M$_\\odot$ yr$^{-1}$, or to $\\lesssim830$ M$_\\odot$ yr$^{-1}$ for wider extractions or other broad-line profiles. A LOFAR 144-MHz counterpart gives a 144 MHz-1.4 GHz spectral index of $-0.6$ to $-0.8$, and the radio luminosity is 2.4-56 times the nominal star-formation expectation. Spitzer photometry with JWST priors gives $223\\pm5$ $μ$Jy at 24 $μ$m, i.e. $νL_ν$(3.5 $μ$m) $\\approx10^{46}$ erg s$^{-1}$ from hot dust. After correction for the fitted absorption, its faint Chandra counterpart is about five times weaker than expected from its mid-infrared and bolometric luminosities, as for Compton-thick obscuration, although the deficit is below $2σ$. The slitless spectrum independently recovers the H$α$ complex but not the broad-line width, so the black-hole mass remains uncertain by about 1 dex. The higher far-infrared luminosity is consistent with vigorous obscured star formation if stars dominate the dust heating, which would weaken the case for quenching.",
+   "published": "2026-12-24",
+   "updated": "2026-12-24",
+   "primary": "astro-ph.GA",
+   "categories": [
+    "astro-ph.GA",
+    "astro-ph.CO"
+   ],
+   "comment": "Submitted to The Open Journal of Astrophysics",
+   "journal_ref": "",
+   "doi": "",
+   "type": "observation",
+   "tags": [
+    "AGN & black holes",
+    "Spectroscopy",
+    "Dust & gas"
+   ],
+   "core": false,
+   "z": 5.7,
+   "added": "2026-12-29T10:04:13Z"
+  },
   {
    "id": "2612.23227",
    "version": 1,
